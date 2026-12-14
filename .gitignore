@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+__pycache__/
+*.pyc
+*.db
+staticfiles/
+.env
+firebase*.json

@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: crm-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/crm}
+    username: ${DATABASE_USER:crm}
+    password: ${DATABASE_PASSWORD:crm}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway owns the schema
+  flyway:
+    enabled: true
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+  cache:
+    type: redis
+    redis:
+      time-to-live: 60s
+  graphql:
+    graphiql:
+      enabled: true
+    http:
+      path: /graphql
+
+crm:
+  auth:
+    mode: ${CRM_AUTH_MODE:firebase} # firebase | dev
+  firebase:
+    credentials: ${FIREBASE_CREDENTIALS:}
+  cors:
+    origins: ${CRM_CORS_ORIGINS:http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

@@ -1,0 +1,46 @@
+enum Stage { LEAD QUALIFIED PROPOSAL WON LOST }
+
+type Deal {
+  id: ID!
+  title: String!
+  company: String!
+  amountInr: Float!
+  stage: Stage!
+  ownerUid: String!
+  updatedAt: String!
+  "Pass this back as expectedVersion when moving the deal."
+  version: Int!
+  allowedMoves: [Stage!]!
+  history: [DealEvent!]!
+}
+
+type DealEvent {
+  id: ID!
+  fromStage: Stage
+  toStage: Stage!
+  actorUid: String!
+  occurredAt: String!
+}
+
+type StageSummary {
+  stage: Stage!
+  count: Int!
+  totalInr: Float!
+}
+
+input NewDeal {
+  title: String!
+  company: String!
+  amountInr: Float!
+}
+
+type Query {
+  deals(stage: Stage, mine: Boolean): [Deal!]!
+  deal(id: ID!): Deal
+  pipeline: [StageSummary!]!
+}
+
+type Mutation {
+  createDeal(input: NewDeal!): Deal!
+  moveDeal(id: ID!, to: Stage!, expectedVersion: Int!): Deal!
+}
